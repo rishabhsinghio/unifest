@@ -31,6 +31,7 @@ foreach ($values as $value) {
     $conn->query($eventds);
 }
 
+<<<<<<< HEAD
 $title = str_replace(" ", "-", $title);
 $basePath = $_SERVER['DOCUMENT_ROOT'];
 $folder = $basePath . "/" . $title;
@@ -56,4 +57,26 @@ $html = "
 file_put_contents($file, $html);
 
 echo "HTML file created successfully";
+=======
+ $filename = strtolower(str_replace(" ", "_", $title)) . ".html";
+
+    // HTML template
+    $html = "
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>$title</title>
+    </head>
+    <body>
+        <h1>$title</h1>
+        <p>$description</p>
+    </body>
+    </html>
+    ";
+
+    // Save file
+    file_put_contents($filename, $html);
+
+echo "Event Created Successfully!";
+>>>>>>> 18c172232edfdcb39138bfcb7c647e8ea4908cd0
 ?>
