@@ -21,16 +21,39 @@ $eventds = "INSERT into events (thumbnail, title, descript, depart, hod, venue, 
 
 mysqli_query($conn,$eventds);
 
-// split values by comma
 $values = explode(",", $programs);
 
 foreach ($values as $value) {
 
-    $value = trim($value); // remove spaces
+    $value = trim($value);
 
     $eventds = "INSERT INTO programs (program_name) VALUES ('$value')";
     $conn->query($eventds);
 }
 
-echo "Event Created Successfully!";
+$title = str_replace(" ", "-", $title);
+$basePath = $_SERVER['DOCUMENT_ROOT'];
+$folder = $basePath . "/" . $title;
+
+if (!is_dir($folder)) {
+    mkdir($folder, 0777, true);
+}
+$file = $folder . "/index.html";
+
+$html = "
+<!DOCTYPE html>
+<html>
+<head>
+    <title>$title</title>
+</head>
+<body>
+    <h1>$title</h1>
+    <p>$description</p>
+</body>
+</html>
+";
+
+file_put_contents($file, $html);
+
+echo "HTML file created successfully";
 ?>
