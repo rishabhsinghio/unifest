@@ -10,6 +10,7 @@
 <body>
   <h2>New Event Creation Page</h2>
   <form action="submit.php" method="POST" enctype="multipart/form-data"><br>
+  <input name = "uids" id = "uids"><br>
   <input type = "file" name="image" accept="image/*">
   <input type = "name" name = "title" placeholder="Event Title"><br>
   <textarea name="description" id="" cols="22" rows="10" placeholder="Description"></textarea><br>
@@ -18,10 +19,14 @@
   <input type = 'name' name = "venue" placeholder="Event Venue"><br>
   Last Date: <input type="date" name="lastdate"><br>
   <input type = "name" name="programs" placeholder="Program1, Program2, Program3..."><br>
+  Multiple participations allowed: <input type = "checkbox" name = "agree" value = "1">
   <textarea name="rules" id="" cols="22" rows="10" placeholder="Program rules"></textarea><br>
   <button type = "submit">Submit</button>
   </form>
   <script>
+    let uids = document.getElementById("uids");
+    let num = Math.floor(Math.random() * 900000) + 100000;
+    uids.value = num;
   </script>
 </body>
 

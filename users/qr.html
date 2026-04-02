@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF417 Scanner</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    video { width: 300px; border: 2px solid black; }
+    #result { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>PDF417 Barcode Scanner</h2>
+
+  <video id="video" autoplay></video>
+  <div id="result">Scanning...</div>
+
+  <!-- ZXing CDN -->
+  <script src="https://unpkg.com/@zxing/browser@latest"></script>
+
+  <script>
+    const video = document.getElementById('video');
+    const resultDiv = document.getElementById('result');
+
+    const codeReader = new ZXing.BrowserMultiFormatReader();
+
+    // Prefer rear camera
+    const constraints = {
+      video: {
+        facingMode: { ideal: "environment" }
+      }
+    };
+
+    navigator.mediaDevices.getUserMedia(constraints)
+      .then(stream => {
+        video.srcObject = stream;
+
+        codeReader.decodeFromVideoElement(video, (result, err) => {
+          if (result) {
+            // Only accept PDF417
+            if (result.getBarcodeFormat() === ZXing.BarcodeFormat.PDF_417) {
+              resultDiv.textContent = "PDF417 Data: " + result.getText();
+            }
+          }
+        });
+      })
+      .catch(err => {
+        resultDiv.textContent = "Camera error: " + err;
+      });
+  </script>
+
+</body>
+</html>

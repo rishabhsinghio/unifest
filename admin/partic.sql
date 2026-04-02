@@ -1,0 +1,9 @@
+CREATE TABLE partids (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    names VARCHAR(100),
+    reg VARCHAR(50),
+    course VARCHAR(100),
+    mob VARCHAR(15),
+    program VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
